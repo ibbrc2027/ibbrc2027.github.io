@@ -142,7 +142,7 @@ def read_posters(path):
 
 TYPES = {"break": "break", "session": "session", "keynote": "keynote", "event": "plain", "social": "social"}
 LINKS = {"posters": "#posters", "tour": "#social"}
-SLOT_FIELDS = {"type": "k", "label": "kind", "title": "title", "speakers": "talks", "link": "link", "show": "show"}
+SLOT_FIELDS = {"type": "k", "label": "kind", "title": "title", "chair": "chair", "speakers": "talks", "link": "link", "show": "show"}
 TIME = re.compile(r"(\d{1,2}):(\d{2})")
 
 
@@ -184,7 +184,7 @@ def read_program(path, speakers):
         if slot is None:
             fail(no, 'text before the first "-- time" line of the day')
         if not m or m.group(1).lower() not in SLOT_FIELDS:
-            fail(no, 'unknown line (allowed fields: Type, Label, Title, Speakers, Link, Show)')
+            fail(no, 'unknown line (allowed fields: Type, Label, Title, Chair, Speakers, Link, Show)')
         key, val = SLOT_FIELDS[m.group(1).lower()], m.group(2).strip()
         if key in slot:
             fail(no, '"%s:" appears twice in this item' % m.group(1))
@@ -226,7 +226,7 @@ def program_for(days, speakers_page):
         for s in d["slots"]:
             if s.get("show") and not speakers_page:
                 continue
-            slots.append({k: s[k] for k in ("t", "k", "kind", "title", "talks", "link") if k in s and s[k] != ""})
+            slots.append({k: s[k] for k in ("t", "k", "kind", "title", "chair", "talks", "link") if k in s and s[k] != ""})
         out.append({"id": d["id"], "label": d["label"], "date": d["date"], "iso": d["iso"], "slots": slots})
     return out
 

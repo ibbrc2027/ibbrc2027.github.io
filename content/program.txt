@@ -13,6 +13,7 @@
 #                   social  = light-blue card (tour, dinner)
 #      Label:     small blue caption above the title, e.g. Session 3, Keynote, Plenary
 #      Title:     e.g. Brain-Body Psychiatry, Coffee break
+#      Chair:     the session chair, e.g. Shani Stern, University of Haifa (shown under the title)
 #      Speakers:  speaker ids from content/speakers.txt, in talk order, separated by commas.
 #                 Write TBA for a talk whose speaker is not known yet.
 #      Link:      posters (opens the Posters tab) or tour (opens the Tour tab, speakers page only)
@@ -25,19 +26,24 @@
 Type: break
 Title: Coffee & registration
 
--- 09:00–09:30
+-- 09:00–09:15
 Type: event
-Title: Opening & welcome
-Speakers: maroun
+Title: Welcome
 
--- 09:30–10:30
+-- 09:15–10:15
 Type: keynote
-Label: Keynote
+Label: Keynote lecture
+Chair: Shani Stern, University of Haifa
 Speakers: schwartz
+
+-- 10:15–10:30
+Type: event
+Title: Opening remarks: TBD
 
 -- 10:30–12:10
 Type: session
 Label: Session 1
+Chair: Rafi Lamprecht, University of Haifa
 Speakers: spiegel, liraz, umschweif, marco
 
 -- 12:10–12:20
@@ -46,8 +52,9 @@ Title: Coffee break
 
 -- 12:20–13:00
 Type: event
-Label: Special session
-Title: AI session — debate
+Title: AI session: debate
+Chair: TBD
+Speakers: ben-zion, hertz
 
 -- 13:00–14:00
 Type: break
@@ -56,22 +63,17 @@ Title: Lunch
 -- 14:00–15:40
 Type: session
 Label: Session 2
+Chair: Simone Shamay-Tsoory, University of Haifa
 Speakers: margulies, nenning, ramot, ovadia
 
--- 15:40–16:10
-Type: break
-Title: Coffee break
-
--- 16:10–17:00
+-- 15:40–17:30
 Type: event
-Label: Blitz
-Title: Blitz talks
+Title: Posters & coffee
+Link: posters
 
 -- 17:00–18:00
 Type: event
-Label: Posters
-Title: Posters & blind dates
-Link: posters
+Title: Blind dates: TBD
 
 === Day 2 | Wed · Feb 24 | 2027-02-24
 
@@ -81,19 +83,22 @@ Title: Coffee
 
 -- 09:00–10:00
 Type: keynote
-Label: Plenary
-Speakers: costa
+Label: Plenary lecture
+Chair: Kobi Rosenblum, University of Haifa
+Speakers: TBA
 
 -- 10:00–11:40
 Type: session
 Label: Session 3
-Title: Brain-Body Psychiatry
-Speakers: javitt, herzog, maroun, TBA
+Title: Brain–body psychiatry
+Chair: Inna Gaisler-Salomon, University of Haifa
+Speakers: javitt, critchley, maroun, habib
 
 -- 11:40–13:00
 Type: session
 Label: Session 4
-Speakers: chen, TBA, blinder, jammal
+Chair: Dudi Deutsch, University of Haifa
+Speakers: chen, ben-shaanan, blinder, jammal
 
 -- 13:00–14:00
 Type: break
@@ -101,14 +106,12 @@ Title: Lunch
 
 -- 14:00–19:00
 Type: social
-Label: Social program
-Title: Speakers tour
+Title: Excursion
 Link: tour
 Show: speakers page only
 
 -- 19:00
 Type: social
-Label: Social program
 Title: Conference dinner
 Show: speakers page only
 
@@ -121,12 +124,16 @@ Title: Coffee
 -- 09:00–10:40
 Type: session
 Label: Session 5
+Title: Alzheimer's disease
+Chair: TBD
 Speakers: bennett, gould, slutsky, kida
 
 -- 10:40–12:00
 Type: session
 Label: Session 6
-Speakers: kayal, livneh, hummel, parvizi
+Title: Insula and brain–body interactions
+Chair: TBD
+Speakers: kayal, livneh, hummel, TBA
 
 -- 12:00–13:00
 Type: break
@@ -135,14 +142,20 @@ Title: Lunch
 -- 13:00–14:40
 Type: session
 Label: Session 7
-Title: Brain-Body Interactions
+Title: Brain–body interactions
+Chair: Roy Salomon, University of Haifa
 Speakers: rozenkrantz, avidan, admon, fogel
 
 -- 14:40–15:15
-Type: keynote
-Label: Keynote
-Speakers: fried
+Type: break
+Title: Coffee break
 
 -- 15:15–16:15
+Type: keynote
+Label: Closing plenary lecture
+Chair: Eran Stark, University of Haifa
+Speakers: fried
+
+-- 16:15–17:00
 Type: event
-Title: Closing remarks & awards
+Title: Closing remarks & poster awards

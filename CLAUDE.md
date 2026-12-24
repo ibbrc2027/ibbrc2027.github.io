@@ -53,6 +53,7 @@ Speakers: chen, TBA, blinder, jammal
 - A day starts with `=== Day N | Ddd · Mmm DD | YYYY-MM-DD`. An item starts with `-- HH:MM–HH:MM` (or one time, `-- 19:00`). Items are in time order.
 - `Type:` break (thin grey line) | session (card with speakers) | keynote (cyan stripe) | event (plain card) | social (light-blue card).
 - `Label:` the small blue caption (Session 3, Keynote, Plenary). `Title:` e.g. Brain-Body Psychiatry, Lunch.
+- `Chair:` the session chair as given, e.g. `Chair: Shani Stern, University of Haifa` (shown under the title; `TBD` if unknown).
 - `Speakers:` speaker ids from `content/speakers.txt`, in talk order, separated by commas. `TBA` for an unknown speaker.
 - `Link: posters` / `Link: tour`. `Show: speakers page only` hides an item on the public page (tour, speakers' dinner).
 - A speaker who cancels: replace their id with `TBA` in the program (keep their block in speakers.txt, or ask whether to remove it).

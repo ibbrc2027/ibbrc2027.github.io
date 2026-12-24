@@ -20,7 +20,7 @@ Nearly three decades ago, we challenged the prevailing view of the brain as an i
 
 == fried
 Name: Itzhak Fried
-Institution: UCLA
+Institution: University of California, Los Angeles (UCLA)
 Title:
 Abstract:
 
@@ -32,7 +32,7 @@ Abstract:
 
 == liraz
 Name: Sigal Liraz-Zaltsman
-Institution:
+Institution: Sheba Medical Center
 Title:
 Abstract:
 
@@ -51,6 +51,18 @@ Stress and trauma can bias neurons toward a survival-oriented state at the expen
 
 In C57BL/6 mice, systemic QR2 inhibition (YB-537) for two weeks after conditioning led to a faster decline in freezing during extinction, and hippocampal RNA-seq showed increased expression of immediate early genes and plasticity-related genes, including Mef2c and Gdnf. To examine the role of QR2 in engram neurons recruited by the experience, we used TRAP2 mice to express Cre-dependent, nuclear-targeted QR2-GFP (QR2-GFP-NLS) in hippocampal neurons activated during contextual fear conditioning. These mice froze markedly less than controls in the first extinction session (~52% vs ~73%), and freezing then gradually recovered across sessions, suggesting that QR2 in activated neurons delays memory expression rather than erasing it. In primary neuronal cultures challenged with dexamethasone, H2O2, or 4-aminopyridine, QR2 accumulated in the nucleus, accompanied by an enhanced plasticity-related transcriptional response. Preliminary results showed a similar trend with dexamethasone in human-derived cortical organoids. Together, these findings support QR2 as a stress-regulated nuclear regulator of plasticity in aversive memory.
 
+== ben-zion
+Name: Ziv Ben-Zion
+Institution: University of Haifa
+Title:
+Abstract:
+
+== hertz
+Name: Uri Hertz
+Institution: University of Haifa
+Title:
+Abstract:
+
 == margulies
 Name: Daniel Margulies
 Institution: University of Oxford
@@ -59,7 +71,7 @@ Abstract:
 
 == nenning
 Name: Karl-Heinz Nenning
-Institution: Medical University of Vienna, Austria
+Institution: Medical University of Vienna
 Title: Tracking Brain Organization in Health and Disease: From Static Connectivity to Brain Dynamics and Brain-Body Interactions
 Abstract:
 Understanding brain organization requires a shift from static snapshots of connectivity toward a dynamic, multi-modal framework that accounts for the brain's temporal fluctuations and its interaction with the body. This talk explores this evolution across the spectrum of health and neurological disease. We first demonstrate how functional connectivity fingerprints can be leveraged to address clinical challenges in epilepsy, such as using machine learning to predict cognitive outcomes, specifically language decline following anterior temporal lobe resection. Moving beyond static maps, we show that brain dynamics, quantified through local temporal features like autocorrelation decay, can non-invasively identify seizure onset zones, offering a promising tool for surgical planning. The utility of these dynamic markers extends to other conditions, such as pediatric stroke, where the prevalence and transitions of specific brain states serve as indicators of network disruption and cognitive impairment. Finally, we bridge the gap between neural activity and systemic physiology by illustrating how such fMRI-defined brain states relate to physiological signals like pupil dilation and EEG. Together, these studies argue for an integrated framework spanning connectivity, spatiotemporal dynamics, and brain-body interactions as a foundation for more precise and clinically actionable markers of brain health.
@@ -82,6 +94,12 @@ Institution: Columbia University
 Title: Neuroplasticity-based treatments for impaired social cognition in schizophrenia and autism spectrum disorders
 Abstract:
 
+== critchley
+Name: Hugo Critchley
+Institution: Brighton and Sussex Medical School
+Title: Cardiac interoception and threat learning (provisional title)
+Abstract:
+
 == herzog
 Name: Michael Herzog
 Institution: EPFL
@@ -94,12 +112,24 @@ Institution: University of Haifa
 Title:
 Abstract:
 
+== habib
+Name: Naomi Habib
+Institution: Hebrew University of Jerusalem
+Title:
+Abstract:
+
 == chen
 Name: Chen Ran
 Institution: Scripps Research
-Title: The Coding and Circuitry of interoception
+Title: The Coding and Circuitry of Interoception
 Abstract:
 The interoceptive system enables the brain to detect signals from internal organs—stomach distension, intestinal nutrients, airway irritants, blood pressure, oxygen saturation—to maintain bodily homeostasis. The nucleus of the solitary tract (NTS) in the brainstem is the brain's primary interoceptive hub. It integrates and processes convergent sensory inputs from visceral organs via the vagus nerve and spinal cord, transmitting signals to higher-order brain regions to regulate behavior, physiology, and metabolism. Despite its importance, the principles by which the NTS organizes peripheral information to mediate these complex responses remain poorly understood. Here we develop a novel in vivo two-photon brainstem imaging platform, which allows us to record the activities of thousands of NTS neurons simultaneously. We discover that the NTS creates a map of internal organs that takes the shape of a "visceral homunculus". This topography requires brainstem inhibition, as blockade of inhibition broadens neuronal tuning and disrupts spatial organization. Combining brainstem imaging with genetic strategies to label targeted populations of NTS neurons, we show that the NTS creates parallel viscerosensory pathways. These pathways are distributed across the topographic map of internal organs and are similarly tuned to respond to various viscerosensory stimuli but differentially control behavior and metabolism. Our work establishes the conceptual framework of the organizational logic of the brainstem interoceptive circuits.
+
+== ben-shaanan
+Name: Tamar Ben-Shaanan
+Institution: Weizmann Institute of Science
+Title:
+Abstract:
 
 == blinder
 Name: Pablo Blinder
@@ -139,8 +169,8 @@ Title:
 Abstract:
 
 == kayal
-Name: Hanin Kayal
-Institution:
+Name: Haneen Kayal
+Institution: University of Haifa
 Title:
 Abstract:
 
