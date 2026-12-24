@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<!-- Add to home screen: IBBRC "BB" icon and app settings (files in app/). The manifest has no start_url on purpose:
+     the saved icon then opens the page it was saved from, so each page opens itself. -->
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="theme-color" content="#193445">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IBBRC 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <title>IBBRC 2027 Conference</title>
@@ -161,6 +171,16 @@ details.spk summary::-webkit-details-marker{display:none}
   .who .tt{font-size:.9rem}
   .star{margin-right:0}
 }
+/* "Add to home screen" banner: phones only, first visit, until closed or added (script at the end) */
+.a2hs{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(68px + env(safe-area-inset-bottom,0px) + 10px);z-index:8;max-width:520px;margin:0 auto;background:var(--navy);color:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(25,52,69,.28);padding:12px 12px 12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;animation:a2hs-in .35s ease-out}
+@keyframes a2hs-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.a2hs img{width:44px;height:44px;border-radius:10px;grid-row:1/span 2}
+.a2hs>b{font:700 1rem/1.2 var(--display)}
+.a2hs p b{color:#fff;font-weight:600}
+.a2hs p{margin:0;font-size:.88rem;line-height:1.35;color:#d6e6ee;grid-column:2/span 2}
+.a2hs .share{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin:0 2px}
+.a2hs .x{grid-column:3;grid-row:1;justify-self:end;background:none;border:0;color:#d6e6ee;font-size:1.5rem;line-height:1;padding:2px 6px;margin:-4px -4px 0 0;cursor:pointer}
+.a2hs .go{grid-column:2/span 2;justify-self:start;margin-top:6px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:9px 16px;font:600 .95rem/1 var(--body);cursor:pointer}
 </style>
 
 <header class="top"><div class="wrap">
@@ -656,6 +676,49 @@ const tid0=todayId();if(tid0)day=tid0;
 route();
 if(tid0&&(location.hash||"#program")==="#program"){const el=document.querySelector(".slot.is-now,.slot.is-next");if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),50)}
 setInterval(()=>{if((location.hash||"#program")==="#program"&&todayId()===day){const y=scrollY;route();scrollTo(0,y)}},60000);
+</script>
+
+<div class="a2hs" id="a2hs" role="dialog" aria-labelledby="a2hs-t" hidden>
+  <img src="app/icon-192.png" alt="">
+  <b id="a2hs-t">Add to your home screen</b>
+  <button class="x" type="button" aria-label="Close">&times;</button>
+  <p id="a2hs-msg"></p>
+  <button class="go" type="button" hidden>Add to home screen</button>
+</div>
+<script>
+/* "Add to home screen": shown on phones on the first visit, until the person closes it or adds the site.
+   Android (Chrome etc.): a button that opens the browser's own "Install" window.
+   iPhone/iPad: websites can't add themselves, so it shows the two steps (Share, then "Add to Home Screen"). */
+(function(){
+  const KEY="ibbrc27-a2hs", box=document.getElementById("a2hs"), msg=document.getElementById("a2hs-msg"), go=box.querySelector(".go");
+  let done=false;try{done=localStorage.getItem(KEY)==="1"}catch(e){}
+  const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<820;
+  const added=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
+  if(done||!phone||added)return;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const SHARE='<svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+  let ask=null;
+  function close(){box.hidden=true;try{localStorage.setItem(KEY,"1")}catch(e){}}
+  function show(){if(box.hidden)box.hidden=false}
+  box.querySelector(".x").addEventListener("click",close);
+  window.addEventListener("appinstalled",close);
+  if(ios){
+    msg.innerHTML="1. Tap the Share button "+SHARE+" in the browser bar.<br>2. Tap <b>“Add to Home Screen”</b>.";
+    setTimeout(show,1500);
+    return;
+  }
+  window.addEventListener("beforeinstallprompt",e=>{
+    e.preventDefault();ask=e;
+    msg.textContent="Open the conference program like an app, with one tap.";
+    go.hidden=false;show();
+  });
+  go.addEventListener("click",async()=>{
+    if(!ask)return;ask.prompt();
+    try{const r=await ask.userChoice;if(r.outcome==="accepted")close()}catch(e){}
+    ask=null;go.hidden=true;
+  });
+  setTimeout(()=>{if(!ask){msg.innerHTML="Open your browser menu <b>⋮</b> and tap <b>“Add to Home screen”</b>.";show()}},4000);
+})();
 </script>
 
 </body>
