@@ -28,7 +28,7 @@ Title: Coffee & registration
 
 -- 09:00–09:15
 Type: event
-Title: Welcome
+Title: Welcome: Prof. Kobi Rosenblum
 
 -- 09:15–10:15
 Type: keynote
@@ -38,7 +38,7 @@ Speakers: schwartz
 
 -- 10:15–10:30
 Type: event
-Title: Opening remarks: TBD
+Title: Opening remarks: Prof. Mouna Maroun, Rector
 
 -- 10:30–12:10
 Type: session
@@ -90,7 +90,7 @@ Speakers: TBA
 -- 10:00–11:40
 Type: session
 Label: Session 3
-Title: Brain–body psychiatry
+Title: Brain–Body Psychiatry
 Chair: Inna Gaisler-Salomon, University of Haifa
 Speakers: javitt, critchley, maroun, habib
 
@@ -158,4 +158,4 @@ Speakers: fried
 
 -- 16:15–17:00
 Type: event
-Title: Closing remarks & poster awards
+Title: Closing remarks & poster awards – Inna Gaisler-Salomon
