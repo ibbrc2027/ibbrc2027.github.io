@@ -174,11 +174,12 @@ details.spk summary::-webkit-details-marker{display:none}
 }
 /* "Add to home screen" banner: phones only, first visit, until closed or added (script at the end) */
 .a2hs{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(68px + env(safe-area-inset-bottom,0px) + 10px);z-index:8;max-width:520px;margin:0 auto;background:var(--navy);color:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(25,52,69,.28);padding:12px 12px 12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;animation:a2hs-in .35s ease-out}
-@keyframes a2hs-in{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes a2hs-in{from{transform:translateY(16px)}to{transform:none}}  /* slide only: the banner is never see-through, even if animations are paused */
 .a2hs img{width:44px;height:44px;border-radius:10px;grid-row:1/span 2}
 .a2hs>b{font:700 1rem/1.2 var(--display)}
 .a2hs p b{color:#fff;font-weight:600}
 .a2hs p{margin:0;font-size:.88rem;line-height:1.35;color:#d6e6ee;grid-column:2/span 2}
+.a2hs p small{display:block;margin-top:4px;font-size:.8rem;color:#a9c3d1}
 .a2hs .share{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin:0 2px}
 .a2hs .x{grid-column:3;grid-row:1;justify-self:end;background:none;border:0;color:#d6e6ee;font-size:1.5rem;line-height:1;padding:2px 6px;margin:-4px -4px 0 0;cursor:pointer}
 .a2hs .go{grid-column:2/span 2;justify-self:start;margin-top:6px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:9px 16px;font:600 .95rem/1 var(--body);cursor:pointer}
@@ -376,7 +377,7 @@ const DAYS=[
 {
 "t": "09:00–09:15",
 "k": "plain",
-"title": "Welcome"
+"title": "Welcome: Prof. Kobi Rosenblum"
 },
 {
 "t": "09:15–10:15",
@@ -390,7 +391,7 @@ const DAYS=[
 {
 "t": "10:15–10:30",
 "k": "plain",
-"title": "Opening remarks: TBD"
+"title": "Opening remarks: Prof. Mouna Maroun, Rector"
 },
 {
 "t": "10:30–12:10",
@@ -473,7 +474,7 @@ null
 "t": "10:00–11:40",
 "k": "session",
 "kind": "Session 3",
-"title": "Brain–body psychiatry",
+"title": "Brain–Body Psychiatry",
 "chair": "Inna Gaisler-Salomon, University of Haifa",
 "talks": [
 "javitt",
@@ -584,7 +585,7 @@ null
 {
 "t": "16:15–17:00",
 "k": "plain",
-"title": "Closing remarks & poster awards"
+"title": "Closing remarks & poster awards – Inna Gaisler-Salomon"
 }
 ]
 }
@@ -744,24 +745,30 @@ setInterval(()=>{if((location.hash||"#program")==="#program"&&todayId()===day){c
   <button class="go" type="button" hidden>Add to home screen</button>
 </div>
 <script>
-/* "Add to home screen": shown on phones on the first visit, until the person closes it or adds the site.
+/* "Add to home screen": shown on phones and tablets on every visit, unless the site is already opened from the home screen.
+   Closing it hides it until the next visit.
    Android (Chrome etc.): a button that opens the browser's own "Install" window.
-   iPhone/iPad: websites can't add themselves, so it shows the two steps (Share, then "Add to Home Screen"). */
+   iPhone/iPad: websites can't add themselves, so it shows the steps. In Safari on iOS 26 the Share button is inside
+   the "•••" menu, and browsers opened inside other apps (WhatsApp, Gmail, Instagram) can't add to the home screen. */
 (function(){
-  const KEY="ibbrc27s-a2hs", box=document.getElementById("a2hs"), msg=document.getElementById("a2hs-msg"), go=box.querySelector(".go");
-  let done=false;try{done=localStorage.getItem(KEY)==="1"}catch(e){}
-  const phone=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<820;
-  const added=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
-  if(done||!phone||added)return;
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const KEY="ibbrc27s-a2hs-closed", box=document.getElementById("a2hs"), msg=document.getElementById("a2hs-msg"), go=box.querySelector(".go");
+  const ua=navigator.userAgent;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const mobile=ios||/Android/.test(ua)||(matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<820);
+  const added=matchMedia("(display-mode:standalone)").matches||matchMedia("(display-mode:fullscreen)").matches||navigator.standalone===true;
+  let closed=false;try{closed=sessionStorage.getItem(KEY)==="1"}catch(e){}
+  if(!mobile||added||closed)return;
   const SHARE='<svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Share"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
   let ask=null;
-  function close(){box.hidden=true;try{localStorage.setItem(KEY,"1")}catch(e){}}
+  function close(){box.hidden=true;try{sessionStorage.setItem(KEY,"1")}catch(e){}}
   function show(){if(box.hidden)box.hidden=false}
   box.querySelector(".x").addEventListener("click",close);
   window.addEventListener("appinstalled",close);
   if(ios){
-    msg.innerHTML="1. Tap the Share button "+SHARE+" in the browser bar.<br>2. Tap <b>“Add to Home Screen”</b>.";
+    const inApp=/FBAN|FBAV|Instagram|LinkedInApp|Line\/|GSA\/|Twitter|MicroMessenger/.test(ua);
+    if(inApp) msg.innerHTML="Open this page in <b>Safari</b> first (menu <b>•••</b> → “Open in Safari”), then tap Share "+SHARE+" → <b>“Add to Home Screen”</b>.";
+    else if(/CriOS|EdgiOS|FxiOS/.test(ua)) msg.innerHTML="1. Tap the Share button "+SHARE+" (next to the address bar, or in the menu).<br>2. Tap <b>“Add to Home Screen”</b>.";
+    else msg.innerHTML="1. Tap the Share button "+SHARE+" (on newer iPhones: tap <b>•••</b> first).<br>2. Scroll down and tap <b>“Add to Home Screen”</b>.<br><small>Opened from WhatsApp or another app? Open it in Safari first.</small>";
     setTimeout(show,1500);
     return;
   }
@@ -775,7 +782,9 @@ setInterval(()=>{if((location.hash||"#program")==="#program"&&todayId()===day){c
     try{const r=await ask.userChoice;if(r.outcome==="accepted")close()}catch(e){}
     ask=null;go.hidden=true;
   });
-  setTimeout(()=>{if(!ask){msg.innerHTML="Open your browser menu <b>⋮</b> and tap <b>“Add to Home screen”</b>.";show()}},4000);
+  /* Browsers without the Install window (e.g. Firefox): show the menu steps. Chrome-type browsers that don't offer
+     the Install window usually already have the site on the home screen, so nothing is shown there. */
+  if(!("onbeforeinstallprompt" in window)) setTimeout(()=>{msg.innerHTML="Open your browser menu <b>⋮</b> and tap <b>“Add to Home screen”</b> (or “Install”).";show()},1500);
 })();
 </script>
 
