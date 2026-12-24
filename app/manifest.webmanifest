@@ -1,0 +1,13 @@
+{
+  "name": "IBBRC 2027 Conference",
+  "short_name": "IBBRC 2027",
+  "description": "Program, speakers and posters of the 10th International IBBRC Conference, Brain-Body Plasticity, Feb 23-25 2027, University of Haifa.",
+  "display": "standalone",
+  "background_color": "#f4f8fa",
+  "theme_color": "#193445",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
