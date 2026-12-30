@@ -31,9 +31,9 @@ CONTENT = os.path.join(REPO, "content")
 
 EDITIONS = [
     {"file": "index.html", "speakers": False,
-     "TITLE": "IBBRC 2027 Conference", "BADGE": "Preliminary", "STORE": "ibbrc27", "NTABS": "4"},
+     "TITLE": "IBBRC 2027 Conference", "BADGE": "", "STORE": "ibbrc27", "NTABS": "4"},
     {"file": "speakers-b663ff.html", "speakers": True,
-     "TITLE": "IBBRC 2027 Speakers Edition", "BADGE": "Speakers edition · Preliminary", "STORE": "ibbrc27s", "NTABS": "5"},
+     "TITLE": "IBBRC 2027 Speakers Edition", "BADGE": "Speakers edition", "STORE": "ibbrc27s", "NTABS": "5"},
 ]
 
 BLOCK = re.compile(r"(<!--@speakers-->|/\*@speakers\*/)(.*?)(<!--/@speakers-->|/\*/@speakers\*/)", re.S)

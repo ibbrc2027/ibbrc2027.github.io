@@ -40,17 +40,36 @@ html,body{background:var(--bg)}
 body{color:var(--ink);font:16px/1.5 var(--body);padding-bottom:calc(68px + env(safe-area-inset-bottom,0px));overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--navy)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--accent)}
-header.top .wrap{padding-block:10px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
-.logos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+/* Header: campus photo under a navy overlay. The photo is one file, assets/header-campus.jpg: to change it, replace that file
+   (same name), no code changes needed. It is drawn ~1800px wide so the Eshkol Tower (at 40.6% of the photo's width)
+   sits ~57% from the left on a 1280px screen; the top is cropped so the tower, city and ridge show, not only sky. */
+header.top{
+  --photo-w:max(1800px,140.6vw);
+  color:#fff;border-bottom:3px solid var(--accent);
+  background:
+    linear-gradient(90deg,rgba(25,52,71,.85) 0%,rgba(25,52,71,.72) 40%,rgba(25,52,71,.35) 100%),
+    url("assets/header-campus.jpg") calc(57vw - .406 * var(--photo-w)) calc(18px - .129 * var(--photo-w)) / var(--photo-w) auto no-repeat,
+    var(--navy);
+}
+header.top .wrap{padding-block:10px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.logos{display:flex;align-items:flex-start;gap:16px;width:100%}   /* both logos on the same top line */
 .logos .uh{height:46px;width:auto;display:block}
-.plate{background:var(--plate);border-radius:8px;padding:4px 8px;line-height:0}
-.logos .ib{height:38px;width:auto;display:block}
-@media (max-width:520px){.logos .uh{height:36px}.logos .ib{height:30px}}
+.logos .ib{height:52px;width:auto;display:block}
+.logos .divider{width:1px;height:52px;background:rgba(255,255,255,.6);flex:none}
+@media (max-width:520px){
+  /* phones: smaller logos so they fit side by side; stronger overlay so the text stays readable over the photo */
+  .logos{gap:10px}
+  .logos .uh{height:28px}.logos .ib,.logos .divider{height:32px}
+  header.top{background:
+    linear-gradient(90deg,rgba(25,52,71,.9) 0%,rgba(25,52,71,.78) 55%,rgba(25,52,71,.6) 100%),
+    url("assets/header-campus.jpg") calc(57vw - .406 * var(--photo-w)) calc(18px - .129 * var(--photo-w)) / var(--photo-w) auto no-repeat,
+    var(--navy)}
+}
 .brand{display:flex;flex-direction:column;min-width:0}
 .brand b{font:700 1.15rem/1.15 var(--display);letter-spacing:.01em}
 .brand span{font-size:.85rem;color:var(--light)}
 header.top .prelim{margin-left:auto}
+.prelim:empty{display:none}
 .prelim{font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);padding:6px 8px;border-radius:4px;white-space:nowrap}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(25,52,69,.06);z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs .wrap{display:grid;grid-template-columns:repeat({{NTABS}},1fr);gap:4px;padding-block:6px}
@@ -186,7 +205,7 @@ details.spk summary::-webkit-details-marker{display:none}
 </style>
 
 <header class="top"><div class="wrap">
-  <div class="logos"><img class="uh" src="img/uhaifa-white.jpg" alt="University of Haifa"><span class="plate"><img class="ib" src="img/ibbrc.jpg" alt="The Integrative Brain and Behavior Research Center (IBBRC)"></span></div>
+  <div class="logos"><img class="uh" src="img/uhaifa-transparent.png" alt="University of Haifa"><span class="divider" aria-hidden="true"></span><img class="ib" src="img/ibbrc-transparent.png" alt="The Integrative Brain and Behavior Research Center (IBBRC)"></div>
   <div class="brand"><b>Brain-Body Plasticity</b><span>10th International IBBRC Conference · Feb 23–25, 2027</span></div>
   <span class="prelim">{{BADGE}}</span>
 </div></header>
@@ -244,7 +263,7 @@ function renderProgram(){
   const st=slotStatus(d),tid=todayId();
   const slots=d.slots.map((s,i)=>[s,st[i]]).filter(([s])=>!onlyFav||(s.talks||[]).some(id=>id&&fav.has(id)));
   const badge=x=>x==="now"?`<span class="live">Now</span>`:x==="next"?`<span class="live next">Next</span>`:"";
-  return `<aside class="side"><h1>Program</h1><p class="lede">Preliminary program: times and speakers may change. Tap ★ to build your own schedule.</p>
+  return `<aside class="side"><h1>Program</h1><p class="lede">Tap ★ to build your own schedule.</p>
   <div class="daybar"><div class="daypick" role="group" aria-label="Choose day">${DAYS.map(x=>`<button data-day="${x.id}" aria-pressed="${x.id===d.id}">${x.label}<small>${x.date}${x.id===tid?`<span class="today" title="Today"></span>`:""}</small></button>`).join("")}</div></div>
   <div class="filterbar"><button class="chip" id="onlyfav" aria-pressed="${onlyFav}">★ My schedule only</button><span class="savenote">Your stars are saved only on this device</span></div></aside>
   <div class="maincol"><div class="timeline">${slots.length?slots.map(([s,x])=>s.k==="break"
@@ -312,9 +331,8 @@ function renderInfo(){
    <div class="card"><div class="kind">Getting there</div><h2>Safdie Hall</h2><p>Multi-Purpose Building, University of Haifa</p><p><a href="https://www.google.com/maps/search/?api=1&query=University+of+Haifa" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
    <div class="card"><div class="kind">Dates</div><h2>Feb 23–25, 2027</h2><p>Tuesday to Thursday. Registration opens at 08:30 on Day 1.</p></div>
    <div class="card"><div class="kind">Contact</div><h2>IBBRC office</h2><p><a href="mailto:ibbrc@labs.hevra.haifa.ac.il">ibbrc@labs.hevra.haifa.ac.il</a></p></div>
-   <div class="card"><div class="kind">Organizers</div><h2>Organizing committee</h2><p>Prof. Kobi Rosenblum, Dr. Smadar Ovadia-Caro, Dr. Luna Jammal</p><p>The Integrative Brain and Behavior Research Center (IBBRC)</p></div>
-  </div>
-  <p class="note">This is a preliminary program. Speakers, times and rooms may change before the conference.</p></div>`;
+   <div class="card"><div class="kind">Organizers</div><h2>Organizing committee</h2><p>Prof. Kobi Rosenblum, Dr. Smadar Ovadia-Caro, Dr. Luna Jammal Salameh</p><p>The Integrative Brain and Behavior Research Center (IBBRC)</p></div>
+  </div></div>`;
 }
 const VIEWS={program:renderProgram,speakers:renderSpeakers,posters:renderPosters,/*@speakers*/social:renderSocial,/*/@speakers*/info:renderInfo};
 let pqval="",qval="",curView=null,openId=null;

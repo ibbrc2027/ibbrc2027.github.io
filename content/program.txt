@@ -52,9 +52,9 @@ Title: Coffee break
 
 -- 12:20–13:00
 Type: event
-Title: AI session: debate
+Title: AI session: open discussion
 Chair: TBD
-Speakers: ben-zion, hertz
+Speakers: ai-moderators
 
 -- 13:00–14:00
 Type: break
@@ -71,9 +71,6 @@ Type: event
 Title: Posters & coffee
 Link: posters
 
--- 17:00–18:00
-Type: event
-Title: Blind dates: TBD
 
 === Day 2 | Wed · Feb 24 | 2027-02-24
 

@@ -51,17 +51,12 @@ Stress and trauma can bias neurons toward a survival-oriented state at the expen
 
 In C57BL/6 mice, systemic QR2 inhibition (YB-537) for two weeks after conditioning led to a faster decline in freezing during extinction, and hippocampal RNA-seq showed increased expression of immediate early genes and plasticity-related genes, including Mef2c and Gdnf. To examine the role of QR2 in engram neurons recruited by the experience, we used TRAP2 mice to express Cre-dependent, nuclear-targeted QR2-GFP (QR2-GFP-NLS) in hippocampal neurons activated during contextual fear conditioning. These mice froze markedly less than controls in the first extinction session (~52% vs ~73%), and freezing then gradually recovered across sessions, suggesting that QR2 in activated neurons delays memory expression rather than erasing it. In primary neuronal cultures challenged with dexamethasone, H2O2, or 4-aminopyridine, QR2 accumulated in the nucleus, accompanied by an enhanced plasticity-related transcriptional response. Preliminary results showed a similar trend with dexamethasone in human-derived cortical organoids. Together, these findings support QR2 as a stress-regulated nuclear regulator of plasticity in aversive memory.
 
-== ben-zion
-Name: Ziv Ben-Zion
+== ai-moderators
+Name: Ziv Ben-Zion & Uri Hertz (moderators)
 Institution: University of Haifa
-Title:
+Title: AI in Academia: Are We Gaining Capabilities but Losing Skills?
 Abstract:
-
-== hertz
-Name: Uri Hertz
-Institution: University of Haifa
-Title:
-Abstract:
+Open discussion session moderated by Ziv Ben-Zion and Uri Hertz.
 
 == margulies
 Name: Daniel Margulies
@@ -91,8 +86,13 @@ Abstract:
 == javitt
 Name: Daniel C. Javitt
 Institution: Columbia University
-Title: Neuroplasticity-based treatments for impaired social cognition in schizophrenia and autism spectrum disorders
+Title: Enhancement of neuroplasticity for treatment of social cognitive impairments in schizophrenia and autism spectrum disorders
 Abstract:
+The term social cognition refers to the mental processes necessary for successful interaction with others. Key processes include the ability to perceive emotional information based upon tone of voice or facial expression, as well as the ability to infer other’s mental states – a process termed Theory of Mind (ToM). Critical brain regions involved in these processes include the early visual regions, which decode the physical characteristics of facial expressions, as well as the “third visual pathway” (TVP), which processes multisensory information related to emotion recognition and ToM.
+
+Deficits in social cognition contribute significantly to impaired outcome across a range of neuropsychiatric disorders, most prominently schizophrenia and autism. In a series of experiments, we evaluated the brain regions underlying social cognitive dysfunction across the two disorders using combined fMRI and event-related potential (ERP) approaches. In addition, we evaluated the ability of transcranial electrical stimulation to reverse both the neurophysiological abnormalities associated with the disorders along with the behavioral disturbances.
+
+Although schizophrenia and autistic individuals showed similar levels of behavioral deficit on social cognition tasks, they showed differential patterns of underlying neurophysiological disturbance. In schizophrenia, deficits in face emotion recognition were related primarily to dysfunction within the magnocellular visual system and brain motion processing regions (area MT). In contrast, in ASD, the deficits were related to hyperengagement of secondary visual regions. In schizophrenia, personalized high-definition transcranial direct current stimulation focused at are MT improved both motion detection ability and face emotion recognition. In ASD, personalized high-definition random noise stimulation reduced sensory hyperengagement and likewise improved face emotion recognition. These findings establish causal relationships between disturbances in early sensory processing and social cognitive impairments across schizophrenia and ASD, while also providing a potential pathway for new treatment development.
 
 == critchley
 Name: Hugo Critchley
@@ -138,7 +138,7 @@ Title:
 Abstract:
 
 == jammal
-Name: Luna Jammal
+Name: Luna Jammal Salameh
 Institution: University of Haifa
 Title:
 Abstract:
